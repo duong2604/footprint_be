@@ -1,12 +1,16 @@
 import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service';
+import { UsersService } from './users/users.service';
 
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+  constructor(private readonly usersService: UsersService) {}
 
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  @Get('users')
+  getUsers(): string[] {
+    let a: number | string = 10;
+    console.log('Run here!');
+    console.log('check me!');
+    a = 'hello world';
+    return this.usersService.findALl(a);
   }
 }
